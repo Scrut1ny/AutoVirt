@@ -53,6 +53,11 @@ sudo ninja -C build install
 git clone --depth=1 --branch "edk2-stable202611" "https://github.com/tianocore/edk2.git"
 ```
 
+#### Initialize Submodules
+```sh
+git submodule update --init --depth=1 --jobs="$(nproc)"
+```
+
 #### diff
 ```sh
 git diff HEAD > "edk2-stable202611.patch"
