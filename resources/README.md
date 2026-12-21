@@ -43,7 +43,7 @@ amdgpu.sg_display=0
   - [libvirt - Domain XML format](https://libvirt.org/formatdomain.html)
 - **Specifications**
   - [www.dmtf.org](https://www.dmtf.org/standards/smbios)
-    - [SMBIOS](https://www.dmtf.org/sites/default/files/standards/documents/DSP0134_3.9.0.pdf)
+    - [SMBIOS](https://www.dmtf.org/sites/default/files/standards/documents/DSP0134_3.10.0.pdf)
   - [uefi.org](https://uefi.org/specifications)
     - [ACPI](https://uefi.org/sites/default/files/resources/ACPI_Spec_6.6.pdf)
       - [ACPI ID Registry](https://uefi.org/ACPI_ID_List)
