@@ -248,7 +248,7 @@ compile_and_inject_ovmf() {
       - [windows uefi ca 2023.der](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PreSignedObjects/DB/Certificates/windows%20uefi%20ca%202023.der)
   - PostSignedObjects
     - DBX (x1)
-      - [DBXUpdate.bin](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PostSignedObjects/DBX/amd64/DBXUpdate.bin)
+      - [DBXUpdate.bin](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PostSignedObjects/DBX/amd64/DBXUpdate.bin) - [Former source](https://uefi.org/revocationlistfile)
 
 ## virt-fw-vars
 - [virt-fw-vars - man page](https://man.archlinux.org/man/extra/virt-firmware/virt-fw-vars.1.en)
