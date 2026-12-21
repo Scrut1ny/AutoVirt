@@ -1,118 +1,114 @@
 ## 📖 Manual Development
 
 <details>
-<summary>Expand for more...</summary>
-
-
-
-
+<summary>QEMU</summary>
 
 ---
 
-
-
-
-
-## QEMU
-
 #### clone
-```sh
+```bash
 git clone --depth=1 --branch "v11.2.0" "https://github.com/qemu/qemu.git"
 ```
 
 #### diff
-```sh
+```bash
 git add .
 
 git diff HEAD > "v11.2.0.patch"
 ```
 
 #### patch
-```sh
+```bash
 git apply < "v11.2.0.patch"
 ```
 
 #### (re)build & install
-```sh
+```bash
 sudo ninja -C build install
 ```
 
+---
+
+</details>
 
 
+
+
+
+
+
+<details>
+<summary>EDK2</summary>
 
 ---
 
-
-
-
-
-## EDK2
-
 #### clone
-```sh
+```bash
 git clone --depth=1 --branch "edk2-stable202611" "https://github.com/tianocore/edk2.git"
 ```
 
 #### Initialize Submodules
-```sh
+```bash
 git submodule update --init --depth=1 --jobs="$(nproc)"
 ```
 
 #### diff
-```sh
+```bash
 git diff HEAD > "edk2-stable202611.patch"
 ```
 
 #### patch
-```sh
+```bash
 git apply < "edk2-stable202611.patch"
 ```
 
+---
+
+</details>
 
 
 
+
+
+
+
+
+
+<details>
+<summary>LIBTPMS</summary>
 
 ---
 
-
-
-
-
-## LIBTPMS
-
 #### clone
-```sh
+```bash
 git clone --depth=1 --branch "v0.10.3" "https://github.com/stefanberger/libtpms.git"
 ```
 
 #### diff
-```sh
+```bash
 git add .
 
 git diff HEAD > "v0.10.3.patch"
 ```
 
 #### patch
-```sh
+```bash
 git apply < "v0.10.3.patch"
 ```
 
 #### building
-```sh
+```bash
 autoreconf -i
 ./configure
 make -j"$(nproc)"
 ```
 
 #### cleanup
-```sh
+```bash
 make clean
 make distclean
 ```
 
-
-
-
-
-
 ---
+
+</details>
