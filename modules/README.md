@@ -1,7 +1,9 @@
-# QEMU (Emulator)
+## 📚 Documentation & References
 
 <details>
-<summary>Expand for details...</summary>
+<summary>QEMU</summary>
+
+---
 
 ## KVM-specific Custom MSR/Signatures
 
@@ -60,6 +62,8 @@ qemu-system-x86_64 -cpu host,kvm-pv-enforce-cpuid=on
 
 > Reference: [`hyperv.rst`](https://github.com/qemu/qemu/blob/master/docs/system/i386/hyperv.rst)
 
+---
+
 </details>
 
 
@@ -69,42 +73,16 @@ qemu-system-x86_64 -cpu host,kvm-pv-enforce-cpuid=on
 
 
 
+
+
+<details>
+<summary>EDK2</summary>
+
 ---
 
 
 
 
-
-
-
-
-
-# EDK2 (OVMF)
-
-<details>
-<summary>Expand for details...</summary>
-
-
-
-
-
-- https://github.com/tianocore/tianocore.github.io/wiki/Common-instructions
-- https://github.com/tianocore/tianocore.github.io/wiki/How-to-build-OVMF
-- https://github.com/tianocore/edk2/tree/master/OvmfPkg
-
-## NVRAM Template:
-
-```
-sudo pacman -S edk2-ovmf
-```
-
-```
-/usr/share/edk2/x64/MICROVM.4m.fd
-/usr/share/edk2/x64/OVMF.4m.fd
-/usr/share/edk2/x64/OVMF_CODE.4m.fd
-/usr/share/edk2/x64/OVMF_CODE.secboot.4m.fd
-/usr/share/edk2/x64/OVMF_VARS.4m.fd
-```
 
 ## BmpImageDecoder (BMP Validator)
 - https://github.com/tianocore/edk2/blob/master/BaseTools/Source/Python/AutoGen/GenC.py#L1892
@@ -116,28 +94,20 @@ sudo pacman -S edk2-ovmf
 
 
 
-## VMMBootOrderNNNN (L"BootOrder%04x")
-- OvmfPkg/Library/QemuBootOrderLib/QemuBootOrderLib.c
-
-
-
-
-
-
-## OVMF PK/KEK Vendor String & EnrollDefaultKeys
-- EnrollDefaultKeys
-  - https://github.com/tianocore/edk2/tree/master/OvmfPkg#readme
-  - OvmfPkg/EnrollDefaultKeys/EnrollDefaultKeys.c
-  - OvmfPkg/EnrollDefaultKeys/EnrollDefaultKeys.h
-  - OvmfPkg/EnrollDefaultKeys/EnrollDefaultKeys.inf
-- OvmfPkg/OvmfPkg.dec
-- OvmfPkg/Include/Guid/OvmfPkKek1AppPrefix.h
-
+## VMMBootOrderXXXX
+- [QemuBootOrderLib.c](https://github.com/tianocore/edk2/blob/master/OvmfPkg/Library/QemuBootOrderLib/QemuBootOrderLib.c)
+```c
+        L"VMMBootOrder%04x",
+```
 
 
 
 
 ## Old script for reference
+
+<details>
+<summary>Expand to view...</summary>
+
 ```bash
 ################################################################################
 # Compile OVMF and inject Secure Boot certs into template VARS
@@ -258,74 +228,32 @@ compile_and_inject_ovmf() {
 }
 ```
 
+</details>
 
-
-
-
-## OVMF MOR/MORLock support:
-- https://github.com/tianocore/edk2/blob/master/OvmfPkg/README#L160
-- https://github.com/tianocore/tianocore.github.io/wiki/How-to-Enable-Security
-- https://github.com/tianocore/edk2/tree/master/SecurityPkg/Tcg/MemoryOverwriteControl
-- https://github.com/tianocore/edk2/tree/master/SecurityPkg/Tcg/MemoryOverwriteRequestControlLock
-- https://github.com/tianocore/edk2/blob/master/OvmfPkg/Include/Dsc/MorLock.dsc.inc
-- https://github.com/tianocore/edk2/blob/master/OvmfPkg/Include/Fdf/MorLock.fdf.inc
-
-## OVMF TPM support:
-- https://github.com/tianocore/edk2/blob/master/OvmfPkg/OvmfPkgX64.dsc#L39
-- https://github.com/tianocore/edk2/blob/master/OvmfPkg/Include/Dsc/OvmfTpmDefines.dsc.inc
-
-OVMF Build Args:
-```
-build -a X64 -p OvmfPkg/OvmfPkgX64.dsc -b RELEASE -t GCC -n 0 -s \
-  --define SECURE_BOOT_ENABLE=TRUE \
-  --define SMM_REQUIRE=TRUE \
-  --define TPM1_ENABLE=TRUE \
-  --define TPM2_ENABLE=TRUE \
-```
-
-QEMU XML:
-```xml
-  <features>
-    <smm state="on"/>
-  </features>
-...
-    <tpm model="tpm-crb">
-      <backend type="emulator" version="2.0"/>
-    </tpm>
-```
-
-## Last BIOS time: 0.0
-#### Add FPDT module to OVMF
-- ```MdeModulePkg/Universal/Acpi/FirmwarePerformanceDataTableDxe/FirmwarePerformanceDxe.c```
-- ```OvmfPkg/OvmfPkgX64.dsc```
-```
-  #
-  # ACPI Support
-  #
-  MdeModulePkg/Universal/Acpi/AcpiTableDxe/AcpiTableDxe.inf
-  OvmfPkg/AcpiPlatformDxe/AcpiPlatformDxe.inf
-!if $(STANDALONE_MM_ENABLE) != TRUE
-  MdeModulePkg/Universal/Acpi/S3SaveStateDxe/S3SaveStateDxe.inf
-  MdeModulePkg/Universal/Acpi/BootScriptExecutorDxe/BootScriptExecutorDxe.inf
-!endif
-  MdeModulePkg/Universal/Acpi/BootGraphicsResourceTableDxe/BootGraphicsResourceTableDxe.inf
-  MdeModulePkg/Universal/Acpi/FirmwarePerformanceDataTableDxe/FirmwarePerformanceDxe.inf     <---- Add
-```
-- ```OvmfPkg/Library/QemuBootOrderLib/QemuBootOrderLib.c```
-  - Search for function: `GetFrontPageTimeoutFromQemu`
 
 ## Secure Boot
 
 - [https://github.com/microsoft/secureboot_objects](https://github.com/microsoft/secureboot_objects)
-  - PostSignedObjects
-    - [DBXUpdate.bin](https://github.com/microsoft/secureboot_objects/blob/main/PostSignedObjects/DBX/amd64/DBXUpdate.bin)
   - PreSignedObjects
-    - [PK,KEK,DB.der](https://github.com/microsoft/secureboot_objects/blob/main/PreSignedObjects)
+    - PK (x1)
+      - [WindowsOEMDevicesPK.der](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PreSignedObjects/PK/Certificate/WindowsOEMDevicesPK.der)
+    - KEK (x2)
+      - [MicCorKEKCA2011_2011-06-24.der](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PreSignedObjects/KEK/Certificates/MicCorKEKCA2011_2011-06-24.der)
+      - [microsoft corporation kek 2k ca 2023.der](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PreSignedObjects/KEK/Certificates/microsoft%20corporation%20kek%202k%20ca%202023.der)
+    - DB (x5)
+      - [MicCorUEFCA2011_2011-06-27.der](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PreSignedObjects/DB/Certificates/MicCorUEFCA2011_2011-06-27.der)
+      - [MicWinProPCA2011_2011-10-19.der](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PreSignedObjects/DB/Certificates/MicWinProPCA2011_2011-10-19.der)
+      - [microsoft option rom uefi ca 2023.der](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PreSignedObjects/DB/Certificates/microsoft%20option%20rom%20uefi%20ca%202023.der)
+      - [microsoft uefi ca 2023.der](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PreSignedObjects/DB/Certificates/microsoft%20uefi%20ca%202023.der)
+      - [windows uefi ca 2023.der](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PreSignedObjects/DB/Certificates/windows%20uefi%20ca%202023.der)
+  - PostSignedObjects
+    - DBX (x1)
+      - [DBXUpdate.bin](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PostSignedObjects/DBX/amd64/DBXUpdate.bin)
 
 ## virt-fw-vars
-- [uefi-variable-store](https://www.qemu.org/docs/master/interop/qemu-qmp-ref.html#uefi-variable-store)
 - [virt-fw-vars - man page](https://man.archlinux.org/man/extra/virt-firmware/virt-fw-vars.1.en)
 - [json support for efi - python script](https://gitlab.com/kraxel/virt-firmware/-/blob/master/virt/firmware/efi/efijson.py)
+- [uefi-variable-store](https://www.qemu.org/docs/master/interop/qemu-qmp-ref.html#uefi-variable-store)
 
 ## Generated firmware from template that is writable:
 
@@ -354,7 +282,7 @@ QEMU XML:
 
 
 
-
+---
 
 </details>
 
@@ -365,27 +293,13 @@ QEMU XML:
 
 
 
----
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# libtpms/swtpm (TPM)
 
 <details>
-<summary>Expand for details...</summary>
+<summary>LIBTPMS</summary>
+
+---
 
 - https://github.com/stefanberger/libtpms
 
@@ -430,7 +344,7 @@ swtpm_setup \
 
 ## Re-provision TPM State
 
-> ⚠️ Delete existing TPM state first — old identity is baked into persistent state.
+> ⚠️ Delete existing TPM state first - old identity is baked into persistent state.
 
 ```bash
 rm -rf <dir>/*; mkdir -p <dir>
@@ -443,15 +357,7 @@ swtpm_setup \
   --lock-nvram
 ```
 
-## Verify (Windows Guest)
-
-```powershell
-Get-Tpm
-
-(Get-WmiObject -Namespace "root\cimv2\security\microsofttpm" -Class Win32_Tpm).ManufacturerIdTxt
-```
-
-Or open `tpm.msc` → "TPM Manufacturer Information"
+---
 
 </details>
 
@@ -464,27 +370,8 @@ Or open `tpm.msc` → "TPM Manufacturer Information"
 
 
 
-
-
-
-
-
-
-
-
----
-
-
-
-
-
-
-
-
-# Linux (Kernel)
-
 <details>
-<summary>Expand for details...</summary>
+<summary>LINUX</summary>
 
 ---
 
@@ -540,108 +427,3 @@ Or open `tpm.msc` → "TPM Manufacturer Information"
 
 
 
-
-
-
-
-
-
-
-
----
-
-
-
-
-
-
-
-
-
-
-
-
-
-# Looking Glass
-
-<details>
-<summary>Expand for details...</summary>
-
-- https://looking-glass.io/
-- https://github.com/gnif/LookingGlass
-
-- Building
-  - https://looking-glass.io/docs/B7/build/#building-the-windows-installer
-
-## Unique Identifiers:
-
-- GUID
-  - vendor/ivshmem/ivshmem.h
-- Windows driver/package
-  - host/platform/Windows/installer.nsi
-  - idd/installer.nsi
-- Vendor/Device IDs
-  - module/kvmfr.c
-
-#### GUID_DEVINTERFACE_IVSHMEM
-```
-LookingGlass/vendor/ivshmem/ivshmem.h
-```
-```h
-DEFINE_GUID (GUID_DEVINTERFACE_IVSHMEM,
-    0xdf576976,0x569d,0x4672,0x95,0xa0,0xf5,0x7e,0x4e,0xa0,0xb2,0x10);
-// {df576976-569d-4672-95a0-f57e4ea0b210}
-```
-
-#### Windows Driver Interface GUID
-```
-idd/LGIdd/Public.h
-```
-```h
-// {997b0b66-b74c-4017-9a89-e4aad41d3780}
-DEFINE_GUID (GUID_DEVINTERFACE_LGIdd, 0x997b0b66,0xb74c,0x4017,0x9a,0x89,0xe4,0xaa,0xd4,0x1d,0x37,0x80);
-```
-
-#### Driver Tracing GUID
-```
-idd/LGIdd/Trace.h
-```
-```h
-  WPP_DEFINE_CONTROL_GUID(                                      \
-    MyDriver1TraceGuid, (58bf0aac,4a52,4560,9873,693b645c0a47), \
-```
-
-#### Hardware ID and Registry Key
-```
-idd/LGIddInstall/LGIddInstall.c
-```
-```
-#define LGIDD_CLASS_GUID GUID_DEVCLASS_DISPLAY
-#define LGIDD_CLASS_NAME L"Display"
-#define LGIDD_HWID L"Root\\LGIdd"
-#define LGIDD_HWID_MULTI_SZ (LGIDD_HWID "\0")
-#define LGIDD_INF_NAME L"LGIdd.inf"
-#define LGIDD_REGKEY L"Software\\LookingGlass\\IDD"
-```
-
-#### KVMFR Protocol Magic & Version
-```
-common/include/common/KVMFR.h
-```
-```
-#define KVMFR_MAGIC   "KVMFR---"
-#define KVMFR_VERSION 20
-```
-
-#### PCI_KVMFR_{VENDOR,DEVICE}_ID
-```
-module/kvmfr.c
-```
-```c
-#define PCI_KVMFR_VENDOR_ID 0x1af4 //Red Hat Inc,
-#define PCI_KVMFR_DEVICE_ID 0x1110 //Inter-VM shared memory
-...
-#define KVMFR_DEV_NAME    "kvmfr"
-```
-
-</details>
