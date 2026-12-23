@@ -305,33 +305,11 @@ compile_and_inject_ovmf() {
 
 ## Layer 1: libtpms (Runtime Identity)
 
-> What Windows reads via `TPM2_GetCapability` (`tpm.msc`, `Get-Tpm`, Device Manager)
-
-- [src/tpm2/TPMCmd/Platform/src/VendorInfo.c](https://github.com/stefanberger/libtpms/blob/master/src/tpm2/TPMCmd/Platform/src/VendorInfo.c)
-
-```c
-// In this sample platform, these are compile time constants, but are not required to be.
-#define MANUFACTURER    "IBM"
-#define VENDOR_STRING_1 "SW  "
-#define VENDOR_STRING_2 " TPM"
-#define VENDOR_STRING_3 "\0\0\0\0"
-#define VENDOR_STRING_4 "\0\0\0\0"
-#define FIRMWARE_V1     (0x20240125)
-#define FIRMWARE_V2     (0x00120000)
-#define MAX_SVN         255
-```
-
-```bash
-git clone https://github.com/stefanberger/libtpms.git && cd libtpms
-```
-- Edit src/tpm2/TPMCmd/Platform/src/VendorInfo.c
-```bash
-autoreconf -i && ./configure && make -j"$(nproc)"
-```
+- [VendorInfo.c](https://github.com/stefanberger/libtpms/blob/v0.10.3/src/tpm2/VendorInfo.c)
+- [RuntimeAlgorithm.c](https://github.com/stefanberger/libtpms/blob/v0.10.3/src/tpm2/RuntimeAlgorithm.c)
+- [RuntimeCommands.c](https://github.com/stefanberger/libtpms/blob/v0.10.3/src/tpm2/RuntimeCommands.c)
 
 ## Layer 2: swtpm Certificates (EK & Platform certs)
-
-- https://github.com/stefanberger/swtpm
 
 ```bash
 swtpm_setup \
