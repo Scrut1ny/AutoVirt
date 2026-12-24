@@ -100,17 +100,19 @@ qemu-system-x86_64 -cpu host,kvm-pv-enforce-cpuid=on
       - [windows uefi ca 2023.der](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PreSignedObjects/DB/Certificates/windows%20uefi%20ca%202023.der)
   - PostSignedObjects
     - DBX (x1)
-      - [DBXUpdate.bin](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PostSignedObjects/DBX/amd64/DBXUpdate.bin) — [(former source)](https://uefi.org/revocationlistfile)
+      - [DBXUpdate.bin](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PostSignedObjects/DBX/amd64/DBXUpdate.bin) — ([*former source*](https://uefi.org/revocationlistfile))
 
 
 
 
 
 | EFI Variable (efivar) | GUID | Secure Boot EFI Variables |
-|-|-|-|
-| EFI_GLOBAL_VARIABLE | 8be4df61-93ca-11d2-aa0d-00e098032b8c | PKDefault, KEKDefault, dbDefault, dbxDefault, PK, KEK |
+|-|:-:|-|
+| EFI_GLOBAL_VARIABLE | 8be4df61-93ca-11d2-aa0d-00e098032b8c | PK, KEK, PKDefault, KEKDefault, dbDefault, dbxDefault |
 | EFI_IMAGE_SECURITY_DATABASE_GUID | d719b2cb-3d3a-4596-a3bc-dad00e67656f | db, dbx |
 
+- **PK, KEK, db, dbx**: Active Secure Boot variables currently enrolled and used by the firmware to enforce Secure Boot policy.
+- **PKDefault, KEKDefault, dbDefault, dbxDefault**: Factory-provisioned default copies of the corresponding Secure Boot variables, used to restore the platform's default keys and databases.
 
 
 
