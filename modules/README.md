@@ -106,10 +106,10 @@ qemu-system-x86_64 -cpu host,kvm-pv-enforce-cpuid=on
 
 
 
-| Variable Name | Variable GUID |
-|-|-|
-| EFI_GLOBAL_VARIABLE | 8be4df61-93ca-11d2-aa0d-00e098032b8c |
-| EFI_IMAGE_SECURITY_DATABASE_GUID | d719b2cb-3d3a-4596-a3bc-dad00e67656f |
+| EFI Variable (efivar) | GUID | Secure Boot EFI Variables |
+|-|-|-|
+| EFI_GLOBAL_VARIABLE | 8be4df61-93ca-11d2-aa0d-00e098032b8c | PKDefault, KEKDefault, dbDefault, dbxDefault, PK, KEK |
+| EFI_IMAGE_SECURITY_DATABASE_GUID | d719b2cb-3d3a-4596-a3bc-dad00e67656f | db, dbx |
 
 
 
