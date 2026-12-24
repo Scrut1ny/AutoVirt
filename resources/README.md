@@ -62,7 +62,7 @@ amdgpu.sg_display=0
     - [how-anti-cheats-detect-system-emulation.html](https://secret.club/2020/04/13/how-anti-cheats-detect-system-emulation.html)
     - [battleye-hypervisor-detection.html](https://secret.club/2020/01/12/battleye-hypervisor-detection.html)
   - [https://revers.engineering/](https://revers.engineering/day-5-vmexits-interrupts-cpuid-emulation/)
-- **Git Repositories**
+- **Git Repos**
   - [pve-emu-realpc](https://github.com/AICodo/pve-emu-realpc)
   - [Nika-Read-Only](https://github.com/Ape-xCV/Nika-Read-Only)
   - [qemu-anti-detection](https://github.com/zhaodice/qemu-anti-detection)
@@ -87,18 +87,10 @@ amdgpu.sg_display=0
 ## Video
 - Display
   - [LookingGlass](https://github.com/gnif/LookingGlass)
-    - [Virtual-Display-Driver](https://github.com/itsmikethetech/Virtual-Display-Driver)
+    - [Looking Glass: Windows IDD](https://looking-glass.io/artifact/rc/idd)
+    - [Virtual-Display-Driver](https://github.com/VirtualDrivers/Virtual-Display-Driver)
+  - [Moonlight](https://github.com/moonlight-stream/moonlight-qt) + [Sunshine](https://github.com/LizardByte/Sunshine)
   - [memflow-mirror](https://github.com/ko1N/memflow-mirror)
-  - [Sunshine](https://github.com/LizardByte/Sunshine)
-  - [Moonlight](https://github.com/moonlight-stream/moonlight-qt)
-- Streaming (WHIP/WHEP)
-  - [meshcast.io](https://meshcast.io/)
-  - [VDO.Ninja](https://vdo.ninja/)
-- Webcam Manipulation
-  - [Deep-Live-Cam](https://github.com/hacksider/Deep-Live-Cam)
-
-## Audio
-- [VB-AUDIO](https://vb-audio.com/Cable/index.htm)
 
 </details>
 
