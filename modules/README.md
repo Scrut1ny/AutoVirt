@@ -83,6 +83,48 @@ qemu-system-x86_64 -cpu host,kvm-pv-enforce-cpuid=on
 
 
 
+## Secure Boot
+
+- [https://github.com/microsoft/secureboot_objects](https://github.com/microsoft/secureboot_objects)
+  - PreSignedObjects
+    - PK (x1)
+      - [WindowsOEMDevicesPK.der](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PreSignedObjects/PK/Certificate/WindowsOEMDevicesPK.der)
+    - KEK (x2)
+      - [MicCorKEKCA2011_2011-06-24.der](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PreSignedObjects/KEK/Certificates/MicCorKEKCA2011_2011-06-24.der)
+      - [microsoft corporation kek 2k ca 2023.der](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PreSignedObjects/KEK/Certificates/microsoft%20corporation%20kek%202k%20ca%202023.der)
+    - DB (x5)
+      - [MicCorUEFCA2011_2011-06-27.der](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PreSignedObjects/DB/Certificates/MicCorUEFCA2011_2011-06-27.der)
+      - [MicWinProPCA2011_2011-10-19.der](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PreSignedObjects/DB/Certificates/MicWinProPCA2011_2011-10-19.der)
+      - [microsoft option rom uefi ca 2023.der](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PreSignedObjects/DB/Certificates/microsoft%20option%20rom%20uefi%20ca%202023.der)
+      - [microsoft uefi ca 2023.der](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PreSignedObjects/DB/Certificates/microsoft%20uefi%20ca%202023.der)
+      - [windows uefi ca 2023.der](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PreSignedObjects/DB/Certificates/windows%20uefi%20ca%202023.der)
+  - PostSignedObjects
+    - DBX (x1)
+      - [DBXUpdate.bin](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PostSignedObjects/DBX/amd64/DBXUpdate.bin) — [(former source)](https://uefi.org/revocationlistfile)
+
+
+
+
+
+| Variable Name | Variable GUID |
+|-|-|
+| EFI_GLOBAL_VARIABLE | 8be4df61-93ca-11d2-aa0d-00e098032b8c |
+| EFI_IMAGE_SECURITY_DATABASE_GUID | d719b2cb-3d3a-4596-a3bc-dad00e67656f |
+
+
+
+
+
+
+## virt-fw-vars
+- [virt-fw-vars - man page](https://man.archlinux.org/man/extra/virt-firmware/virt-fw-vars.1.en)
+  - [JSON support for efivars](https://gitlab.com/kraxel/virt-firmware/-/blob/master/virt/firmware/efi/efijson.py)
+- [QEMU - UEFI Variable Store](https://www.qemu.org/docs/master/interop/qemu-qmp-ref.html#uefi-variable-store)
+
+
+
+
+
 
 ## BmpImageDecoder (BMP Validator)
 - https://github.com/tianocore/edk2/blob/master/BaseTools/Source/Python/AutoGen/GenC.py#L1892
@@ -92,13 +134,6 @@ qemu-system-x86_64 -cpu host,kvm-pv-enforce-cpuid=on
   - Width/Height: `≤65535x65535`
 
 
-
-
-## VMMBootOrderXXXX
-- [QemuBootOrderLib.c](https://github.com/tianocore/edk2/blob/master/OvmfPkg/Library/QemuBootOrderLib/QemuBootOrderLib.c)
-```c
-        L"VMMBootOrder%04x",
-```
 
 
 
@@ -231,54 +266,6 @@ compile_and_inject_ovmf() {
 </details>
 
 
-## Secure Boot
-
-- [https://github.com/microsoft/secureboot_objects](https://github.com/microsoft/secureboot_objects)
-  - PreSignedObjects
-    - PK (x1)
-      - [WindowsOEMDevicesPK.der](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PreSignedObjects/PK/Certificate/WindowsOEMDevicesPK.der)
-    - KEK (x2)
-      - [MicCorKEKCA2011_2011-06-24.der](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PreSignedObjects/KEK/Certificates/MicCorKEKCA2011_2011-06-24.der)
-      - [microsoft corporation kek 2k ca 2023.der](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PreSignedObjects/KEK/Certificates/microsoft%20corporation%20kek%202k%20ca%202023.der)
-    - DB (x5)
-      - [MicCorUEFCA2011_2011-06-27.der](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PreSignedObjects/DB/Certificates/MicCorUEFCA2011_2011-06-27.der)
-      - [MicWinProPCA2011_2011-10-19.der](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PreSignedObjects/DB/Certificates/MicWinProPCA2011_2011-10-19.der)
-      - [microsoft option rom uefi ca 2023.der](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PreSignedObjects/DB/Certificates/microsoft%20option%20rom%20uefi%20ca%202023.der)
-      - [microsoft uefi ca 2023.der](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PreSignedObjects/DB/Certificates/microsoft%20uefi%20ca%202023.der)
-      - [windows uefi ca 2023.der](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PreSignedObjects/DB/Certificates/windows%20uefi%20ca%202023.der)
-  - PostSignedObjects
-    - DBX (x1)
-      - [DBXUpdate.bin](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PostSignedObjects/DBX/amd64/DBXUpdate.bin) - [Former source](https://uefi.org/revocationlistfile)
-
-## virt-fw-vars
-- [virt-fw-vars - man page](https://man.archlinux.org/man/extra/virt-firmware/virt-fw-vars.1.en)
-- [json support for efi - python script](https://gitlab.com/kraxel/virt-firmware/-/blob/master/virt/firmware/efi/efijson.py)
-- [uefi-variable-store](https://www.qemu.org/docs/master/interop/qemu-qmp-ref.html#uefi-variable-store)
-
-## Generated firmware from template that is writable:
-
-```
-/var/lib/libvirt/qemu/nvram
-```
-
-## STORAGE:
-
-```
-/var/lib/libvirt/images/
-```
-
-
-
-## Firmware Specifications
-
-- https://uefi.org/specifications
-  - [ACPI Specification](https://uefi.org/sites/default/files/resources/ACPI_Spec_6.6.pdf)
-  - [UEFI Specification](https://uefi.org/sites/default/files/resources/UEFI_Spec_Final_2.11.pdf)
-
-| Variable Name | Variable GUID |
-|-|-|
-| EFI_GLOBAL_VARIABLE | 8be4df61-93ca-11d2-aa0d-00e098032b8c |
-| EFI_IMAGE_SECURITY_DATABASE_GUID | d719b2cb-3d3a-4596-a3bc-dad00e67656f |
 
 
 
@@ -300,8 +287,6 @@ compile_and_inject_ovmf() {
 <summary>LIBTPMS</summary>
 
 ---
-
-- https://github.com/stefanberger/libtpms
 
 ## Layer 1: libtpms (Runtime Identity)
 
