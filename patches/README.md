@@ -5,6 +5,10 @@
 
 ---
 
+- https://github.com/qemu/qemu
+
+---
+
 #### clone
 ```bash
 git clone --depth=1 --branch "v11.2.0" "https://github.com/qemu/qemu.git" && cd qemu
@@ -45,6 +49,10 @@ sudo ninja -C build install
 
 <details>
 <summary>EDK2</summary>
+
+---
+
+- https://github.com/tianocore/edk2
 
 ---
 
@@ -91,6 +99,10 @@ to be added...
 
 ---
 
+- https://github.com/stefanberger/libtpms
+
+---
+
 #### clone
 ```bash
 git clone --depth=1 --branch "v0.10.3" "https://github.com/stefanberger/libtpms.git" && cd libtpms
@@ -131,6 +143,10 @@ make clean && make distclean
 
 <details>
 <summary>KVM</summary>
+
+---
+
+- https://github.com/torvalds/linux
 
 ---
 
