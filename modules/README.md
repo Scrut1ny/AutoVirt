@@ -82,30 +82,59 @@ qemu-system-x86_64 -cpu host,kvm-pv-enforce-cpuid=on
 
 ## Secure Boot
 
-- [https://github.com/microsoft/secureboot_objects](https://github.com/microsoft/secureboot_objects)
+- [Microsoft Secure Boot Objects](https://github.com/microsoft/secureboot_objects)
+
+  <details>
+  <summary><strong>Platform Key (PK)</strong></summary>
+
+  - PK (x1)
+    - [WindowsOEMDevicesPK.der](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PreSignedObjects/PK/Certificate/WindowsOEMDevicesPK.der)
+
+  </details>
+
+  <details>
+  <summary><strong>2023 Certificates</strong></summary>
+
   - PreSignedObjects
-    - PK (x1)
-      - [WindowsOEMDevicesPK.der](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PreSignedObjects/PK/Certificate/WindowsOEMDevicesPK.der)
-    - KEK (x2)
-      - [MicCorKEKCA2011_2011-06-24.der](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PreSignedObjects/KEK/Certificates/MicCorKEKCA2011_2011-06-24.der)
+    - KEK (x1)
       - [microsoft corporation kek 2k ca 2023.der](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PreSignedObjects/KEK/Certificates/microsoft%20corporation%20kek%202k%20ca%202023.der)
-    - DB (x5)
+    - DB (x3)
+      - [windows uefi ca 2023.der](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PreSignedObjects/DB/Certificates/windows%20uefi%20ca%202023.der)
+      - [microsoft uefi ca 2023.der](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PreSignedObjects/DB/Certificates/microsoft%20uefi%20ca%202023.der)
+      - [microsoft option rom uefi ca 2023.der](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PreSignedObjects/DB/Certificates/microsoft%20option%20rom%20uefi%20ca%202023.der)
+
+  - PostSignedObjects
+    - DBX (x64 / AMD64)
+      - [dbx_x64.efiauth2](https://github.com/microsoft/secureboot_objects/blob/main/PostSignedObjects/SignedByKEK2023/dbx_x64.efiauth2)
+
+  </details>
+
+  <details>
+  <summary><strong>2011 Certificates (Legacy Compatibility)</strong></summary>
+
+  - PreSignedObjects
+    - KEK (x1)
+      - [MicCorKEKCA2011_2011-06-24.der](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PreSignedObjects/KEK/Certificates/MicCorKEKCA2011_2011-06-24.der)
+    - DB (x2)
       - [MicCorUEFCA2011_2011-06-27.der](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PreSignedObjects/DB/Certificates/MicCorUEFCA2011_2011-06-27.der)
       - [MicWinProPCA2011_2011-10-19.der](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PreSignedObjects/DB/Certificates/MicWinProPCA2011_2011-10-19.der)
-      - [microsoft option rom uefi ca 2023.der](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PreSignedObjects/DB/Certificates/microsoft%20option%20rom%20uefi%20ca%202023.der)
-      - [microsoft uefi ca 2023.der](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PreSignedObjects/DB/Certificates/microsoft%20uefi%20ca%202023.der)
-      - [windows uefi ca 2023.der](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PreSignedObjects/DB/Certificates/windows%20uefi%20ca%202023.der)
+
   - PostSignedObjects
-    - DBX (x1)
-      - [DBXUpdate.bin](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PostSignedObjects/DBX/amd64/DBXUpdate.bin) — ([*former source*](https://uefi.org/revocationlistfile))
+    - DBX (x64 / AMD64)
+      - [DBXUpdate.bin](https://github.com/microsoft/secureboot_objects/blob/main/PostSignedObjects/DBX/amd64/DBXUpdate.bin) — ([*former source*](https://uefi.org/revocationlistfile))
+      - [SignedByKEK2011](https://github.com/microsoft/secureboot_objects/tree/main/PostSignedObjects/SignedByKEK2011/dbx_x64_Legacy)
+
+  </details>
 
 | EFI Variable (efivar) | GUID | Secure Boot EFI Variables |
-|-|:-:|-|
-| EFI_GLOBAL_VARIABLE | 8be4df61-93ca-11d2-aa0d-00e098032b8c | PK, KEK, PKDefault, KEKDefault, dbDefault, dbxDefault |
-| EFI_IMAGE_SECURITY_DATABASE_GUID | d719b2cb-3d3a-4596-a3bc-dad00e67656f | db, dbx |
+|---|---|---|
+| EFI_GLOBAL_VARIABLE | `8be4df61-93ca-11d2-aa0d-00e098032b8c` | PK, KEK, PKDefault, KEKDefault, dbDefault, dbxDefault, dbtDefault |
+| EFI_IMAGE_SECURITY_DATABASE_GUID | `d719b2cb-3d3a-4596-a3bc-dad00e67656f` | db, dbx, dbt |
 
-- **PK, KEK, db, dbx**: Active Secure Boot variables currently enrolled and used by the firmware to enforce Secure Boot policy.
-- **PKDefault, KEKDefault, dbDefault, dbxDefault**: Factory-provisioned default copies of the corresponding Secure Boot variables, used to restore the platform's default keys and databases.
+- **PK, KEK, db, dbx, dbt**: Active Secure Boot policy variables containing the platform key, key exchange keys, authorized signature database, forbidden signature database, and authorized timestamp database.
+
+- **PKDefault, KEKDefault, dbDefault, dbxDefault, dbtDefault**: Platform-defined default copies of the corresponding Secure Boot keys and signature databases, provided for restoring the platform's default configuration.
+
 
 ## virt-fw-vars
 - [virt-fw-vars - man page](https://man.archlinux.org/man/extra/virt-firmware/virt-fw-vars.1.en)
