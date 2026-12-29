@@ -80,9 +80,6 @@ qemu-system-x86_64 -cpu host,kvm-pv-enforce-cpuid=on
 
 ---
 
-
-
-
 ## Secure Boot
 
 - [https://github.com/microsoft/secureboot_objects](https://github.com/microsoft/secureboot_objects)
@@ -102,10 +99,6 @@ qemu-system-x86_64 -cpu host,kvm-pv-enforce-cpuid=on
     - DBX (x1)
       - [DBXUpdate.bin](https://github.com/microsoft/secureboot_objects/raw/refs/heads/main/PostSignedObjects/DBX/amd64/DBXUpdate.bin) — ([*former source*](https://uefi.org/revocationlistfile))
 
-
-
-
-
 | EFI Variable (efivar) | GUID | Secure Boot EFI Variables |
 |-|:-:|-|
 | EFI_GLOBAL_VARIABLE | 8be4df61-93ca-11d2-aa0d-00e098032b8c | PK, KEK, PKDefault, KEKDefault, dbDefault, dbxDefault |
@@ -114,19 +107,10 @@ qemu-system-x86_64 -cpu host,kvm-pv-enforce-cpuid=on
 - **PK, KEK, db, dbx**: Active Secure Boot variables currently enrolled and used by the firmware to enforce Secure Boot policy.
 - **PKDefault, KEKDefault, dbDefault, dbxDefault**: Factory-provisioned default copies of the corresponding Secure Boot variables, used to restore the platform's default keys and databases.
 
-
-
-
-
 ## virt-fw-vars
 - [virt-fw-vars - man page](https://man.archlinux.org/man/extra/virt-firmware/virt-fw-vars.1.en)
   - [JSON support for efivars](https://gitlab.com/kraxel/virt-firmware/-/blob/master/virt/firmware/efi/efijson.py)
 - [QEMU - UEFI Variable Store](https://www.qemu.org/docs/master/interop/qemu-qmp-ref.html#uefi-variable-store)
-
-
-
-
-
 
 ## BmpImageDecoder (BMP Validator)
 - https://github.com/tianocore/edk2/blob/master/BaseTools/Source/Python/AutoGen/GenC.py#L1892
@@ -134,11 +118,6 @@ qemu-system-x86_64 -cpu host,kvm-pv-enforce-cpuid=on
   - Bit Depth: Must be `1`, `4`, `8`, or `24`
   - Compression: Must be `0`
   - Width/Height: `≤65535x65535`
-
-
-
-
-
 
 ## Old script for reference
 
@@ -266,10 +245,6 @@ compile_and_inject_ovmf() {
 ```
 
 </details>
-
-
-
-
 
 ---
 
