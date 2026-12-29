@@ -103,7 +103,7 @@ main_menu() {
     "QEMU (Patched) Setup|qemu.sh"
     "EDK2 (Patched) Setup|edk2.sh"
     "GPU Passthrough Setup|vfio.sh"
-    "Kernel (Patched) Setup|"
+    "KVM (Patched) Setup|kvm.sh"
     "Looking Glass Setup|"
     "Deploy Auto/Unattended XML|deploy.sh"
   )
