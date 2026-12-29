@@ -20,7 +20,7 @@ This project automates complex Linux virtualization tasks.
 
 #### 1. Clone Git repository
 ```sh
-git clone --single-branch --depth=1 https://github.com/Scrut1ny/AutoVirt
+git clone --single-branch --depth=1 https://github.com/Scrut1ny/AutoVirt.git
 ```
 
 #### 2. Change directory
@@ -55,7 +55,7 @@ git fetch --all && git reset --hard origin/main
 
 ## Supported Distros
 
-| Distro         | Status       |
+| Distro Family  | Status       |
 |----------------|--------------|
 | Arch based     | Supported    |
 | Debian based   | Experimental |
