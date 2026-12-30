@@ -340,7 +340,7 @@ swtpm_setup \
 
 
 <details>
-<summary>LINUX</summary>
+<summary>KVM</summary>
 
 ---
 
