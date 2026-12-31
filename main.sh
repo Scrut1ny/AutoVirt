@@ -99,7 +99,7 @@ detect_cpu() {
 
 main_menu() {
   local menu=(
-    "Virtualization Setup|virtualization.sh"
+    "Libvirt Setup|libvirt.sh"
     "QEMU (Patched) Setup|qemu.sh"
     "EDK2 (Patched) Setup|edk2.sh"
     "GPU Passthrough Setup|vfio.sh"
