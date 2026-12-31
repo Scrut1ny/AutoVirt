@@ -146,7 +146,7 @@ make clean && make distclean
 
 ---
 
-- https://github.com/torvalds/linux
+- [https://github.com/torvalds/linux](https://github.com/torvalds/linux/tree/master/arch/x86/kvm)
 
 ---
 
