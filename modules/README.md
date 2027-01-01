@@ -344,18 +344,7 @@ swtpm_setup \
 
 ---
 
-- Kernel Paramaters:
-  - https://github.com/torvalds/linux/blob/master/Documentation/admin-guide/kernel-parameters.txt
-
----
-
-- CPUID hypervisor-present bit (`CPUID.1:ECX[31]`)
-  - Code (set in guest CPUID):
-    - https://github.com/torvalds/linux/blob/master/arch/x86/kvm/cpuid.c
-
----
-
-- KVM CPUID signature leaf (`KVMKVMKVM` at `0x40000000`) and feature leaf (`0x40000001`)
+- CPUID (`CPUID.1:ECX[31]` hypervisor-present bit, KVM signature leaf `KVMKVMKVM` at `0x40000000`, feature leaf `0x40000001`)
   - Documentation:
     - https://github.com/torvalds/linux/blob/master/Documentation/virt/kvm/x86/cpuid.rst
   - Code:
@@ -372,23 +361,53 @@ swtpm_setup \
 
 ---
 
-- `IA32_APERF` and `IA32_MPERF` MSRs (`KVM_X86_DISABLE_EXITS_APERFMPERF`) 
+- KVM Hypercall (`VMCALL` on Intel / `VMMCALL` on AMD)
+  - Documentation:
+    - https://github.com/torvalds/linux/blob/master/Documentation/virt/kvm/x86/hypercalls.rst
+  - Code:
+    - Opcodes: https://github.com/torvalds/linux/blob/master/include/uapi/linux/kvm_para.h
+    - `kvm_emulate_hypercall()`: https://github.com/torvalds/linux/blob/master/arch/x86/kvm/x86.c
+
+---
+
+- TSC / RDTSC artifacts (TSC offsetting/scaling, invariant TSC, frequency leaves `0x15`/`0x16`)
+  - Documentation:
+    - https://github.com/torvalds/linux/blob/master/Documentation/virt/kvm/api.rst#455-kvm_set_tsc_khz
+    - https://github.com/torvalds/linux/blob/master/Documentation/virt/kvm/api.rst#456-kvm_get_tsc_khz
+  - Code:
+    - Offset/scale: https://github.com/torvalds/linux/blob/master/arch/x86/kvm/x86.c
+    - Intel/VMX TSC offsetting: https://github.com/torvalds/linux/blob/master/arch/x86/kvm/vmx/vmx.c
+    - AMD/SVM TSC ratio: https://github.com/torvalds/linux/blob/master/arch/x86/kvm/svm/svm.c
+
+---
+
+- HLT / MWAIT / PAUSE exits (`KVM_CAP_X86_DISABLE_EXITS`)
+  - Documentation:
+    - https://github.com/torvalds/linux/blob/master/Documentation/virt/kvm/api.rst#713-kvm_cap_x86_disable_exits
+  - Code:
+    - UAPI flags: https://github.com/torvalds/linux/blob/master/include/uapi/linux/kvm.h
+    - Helpers `kvm_{mwait,hlt,pause}_in_guest()`: https://github.com/torvalds/linux/blob/master/arch/x86/kvm/x86.h
+    - Intel/VMX PLE: https://github.com/torvalds/linux/blob/master/arch/x86/kvm/vmx/vmx.c
+    - AMD/SVM pause filter: https://github.com/torvalds/linux/blob/master/arch/x86/kvm/svm/svm.c
+
+---
+
+- `IA32_APERF` and `IA32_MPERF` MSRs (`KVM_X86_DISABLE_EXITS_APERFMPERF`)
   - Documentation:
     - https://github.com/torvalds/linux/blob/master/Documentation/virt/kvm/api.rst#713-kvm_cap_x86_disable_exits
   - Code:
     - UAPI flag: https://github.com/torvalds/linux/blob/master/include/uapi/linux/kvm.h
     - Helper `kvm_aperfmperf_in_guest()`: https://github.com/torvalds/linux/blob/master/arch/x86/kvm/x86.h
     - Intel/VMX passthrough: https://github.com/torvalds/linux/blob/master/arch/x86/kvm/vmx/vmx.c
-    - Intel/VMX nested: https://github.com/torvalds/linux/blob/master/arch/x86/kvm/vmx/nested.c
     - AMD/SVM passthrough: https://github.com/torvalds/linux/blob/master/arch/x86/kvm/svm/svm.c
-    - AMD/SVM nested: https://github.com/torvalds/linux/blob/master/arch/x86/kvm/svm/nested.c
-    - Selftest: https://github.com/torvalds/linux/blob/master/tools/testing/selftests/kvm/x86/aperfmperf_test.c
 
 ---
 
-- KVM Hypercall (`VMCALL` on Intel / `VMMCALL` on AMD)
+- APIC / x2APIC virtualization (EOI / self-IPI latency, APICv/AVIC)
   - Documentation:
-    - https://github.com/torvalds/linux/blob/master/Documentation/virt/kvm/x86/hypercalls.rst
+    - https://github.com/torvalds/linux/blob/master/Documentation/virt/kvm/api.rst#77-kvm_cap_x2apic_api
+  - Code:
+    - https://github.com/torvalds/linux/blob/master/arch/x86/kvm/lapic.c
 
 ---
 
